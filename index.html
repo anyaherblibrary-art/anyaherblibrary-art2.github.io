@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เช็ก Aura ประจำตัว! คุณเป็นสาวสไตล์ไหน</title>
+<meta name="claude:search" content="แบบทดสอบบุคลิกภาพภาษาไทย 8 ข้อ เช็ก Aura ว่าเป็นสาวสไตล์ไหน (สดใส เซ็กซี่ หรือสุขุม) พร้อมแนะนำลุค น้ำหอม และไลฟ์สไตล์ มีปุ่มแชร์ผลลัพธ์ ดีไซน์มินิมอลสำหรับมือถือ คล้ายควิซทายใจและ personality quiz">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2F2;--surface:#FFFFFF;--ink:#2B2428;--muted:#7C7378;--line:#E3DCDD;--brand:#2B2428;--onbrand:#FFFFFF;--shadow:0 1px 2px rgba(43,36,40,.06);color-scheme:light;
+--serif:"Noto Serif Thai","Noto Serif",Georgia,serif;--sans:"Noto Sans Thai","Sarabun",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1618;--surface:#241F22;--ink:#F3ECEE;--muted:#A89DA2;--line:#3A3337;--brand:#F3ECEE;--onbrand:#1A1618;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1618;--surface:#241F22;--ink:#F3ECEE;--muted:#A89DA2;--line:#3A3337;--brand:#F3ECEE;--onbrand:#1A1618;--shadow:none;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%;display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.brand{text-align:center;padding:8px 22px 28px;font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:var(--muted)}
+main{width:100%;max-width:560px;margin:0 auto;padding:28px 22px 32px;flex:1}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}*{transition:none!important}}
+/* intro */
+#intro{padding-top:12vh}
+#intro h1{font-size:clamp(30px,8.5vw,42px);letter-spacing:-.01em}
+#intro p{color:var(--muted);margin:18px 0 36px;max-width:34ch}
+.btn{display:block;width:100%;padding:15px 22px;border-radius:999px;border:1px solid var(--brand);background:var(--brand);color:var(--onbrand);font-weight:500;font-size:16px;text-align:center;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.meta{color:var(--muted);font-size:14px;margin-top:14px;text-align:center}
+/* quiz */
+.top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:14px}
+.back{background:none;border:0;padding:6px 0;color:var(--muted)}
+.back[hidden]{display:block;visibility:hidden}
+.bar{display:flex;gap:5px;margin-bottom:42px}
+.bar i{flex:1;height:3px;border-radius:3px;background:var(--line);transition:background .3s}
+.bar i.d{background:var(--ink)}
+#q{font-size:clamp(22px,6vw,27px);margin-bottom:28px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:var(--ink);border-width:1px;box-shadow:0 0 0 1px var(--ink)}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+.opt.sel b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (hover:hover){.opt:hover{border-color:var(--ink)}}
+/* result */
+.res-head{border-left:4px solid var(--ac);padding-left:18px;margin:8px 0 28px}
+.res-head small{color:var(--muted);font-size:14px}
+.res-head h2{font-size:clamp(34px,10vw,46px);margin:6px 0 4px}
+.res-head p{margin:0;color:var(--muted)}
+.second{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--muted);margin-bottom:28px}
+.sec{padding:22px 0;border-top:1px solid var(--line)}
+.sec h3{font-size:18px;margin-bottom:10px}
+.sec p{margin:0 0 10px}
+.sec ul{margin:0;padding-left:20px}.sec li{margin-bottom:6px}
+.sec li::marker{color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.chips span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--ac);color:var(--ink)}
+.chips em{font-style:normal;font-size:12px;color:var(--muted);flex-basis:100%;margin-bottom:-4px}
+.share{display:grid;gap:12px;margin-top:20px;padding-top:26px;border-top:1px solid var(--line)}
+.shop{padding:22px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:18px;background:var(--surface)}
+.shop h3{font-size:18px;margin-bottom:8px}.shop p{margin:0 0 16px;color:var(--muted)}
+.shop a.btn{text-decoration:none}
+#prev img{display:block;width:100%;max-width:320px;margin:8px auto 0;border-radius:14px;border:1px solid var(--line)}
+#prev p{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--brand);color:var(--onbrand);padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main>
+<section class="screen on" id="intro">
+  <h1>เช็ก Aura ประจำตัว! คุณเป็นสาวสไตล์ไหน</h1>
+  <p>ตอบ 8 ข้อสั้นๆ ตามความรู้สึกแรก แล้วรับลิสต์กลิ่นน้ำหอมและลุคที่ใช่สำหรับคุณ</p>
+  <button class="btn" id="start">เริ่มเช็ก Aura</button>
+  <div class="meta">ใช้เวลาไม่ถึง 2 นาที</div>
+</section>
+
+<section class="screen" id="quiz">
+  <div class="top"><button class="back" id="back">ย้อนกลับ</button><span id="count"></span></div>
+  <div class="bar" id="bar"></div>
+  <h2 id="q"></h2>
+  <div class="opts" id="opts"></div>
+</section>
+
+<section class="screen" id="result"></section>
+</main>
+<footer class="brand">Anya The Herb</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const Q=[
+{q:"วันหยุดยาวมาถึงแล้ว! ตื่นมาตอนเช้า สิ่งแรกที่คุณทำคือ...",o:[["อาบน้ำนานๆ ทาบอดี้ครีมหอมๆ แล้วนอนเล่นแบบเป็นราชินีของวัน","B"],["หยิบมือถือแชตชวนแก๊งเพื่อนทันที “วันนี้ไปไหนกันดี!!”","A"],["ชงชาหรือกาแฟ นั่งริมหน้าต่าง ค่อยๆ เริ่มวันแบบไม่รีบ","C"]]},
+{q:"ถ้าได้ไปพักผ่อนฟรี 3 วัน 2 คืน คุณเลือกที่ไหน",o:[["วิลล่าเงียบๆ กลางเขาหรือริมทะเลสาบ มีแค่เสียงธรรมชาติ","C"],["โรงแรมหรูกลางเมือง มีรูฟท็อปบาร์ วิวไฟระยิบยามค่ำคืน","B"],["เกาะน้ำทะเลสีฟ้าใส เล่นน้ำ ถ่ายรูป กินซีฟู้ดสดๆ","A"]]},
+{q:"สัปดาห์นี้งานหนักมาก เครียดจนอยากรีเซ็ตตัวเอง คุณจะ...",o:[["โทรหาเพื่อนสนิทระบายให้สุด หัวเราะให้หาย แล้วไปหาของอร่อยกิน","A"],["ปิดแจ้งเตือนมือถือ จุดเทียน เปิดเพลงเบาๆ แล้วอ่านหนังสือเงียบๆ","C"],["จองคิวทำผม ทำเล็บ หรือนวดสปา เพื่อให้ตัวเองกลับมาปังอีกครั้ง","B"]]},
+{q:"คาเฟ่ที่คุณเดินเข้าไปแล้วรู้สึกว่า “ใช่เลย” เป็นแบบไหน",o:[["ไฟสลัว โซฟากำมะหยี่ เพลงแจ๊ซเบาๆ มีมุมลับๆ ให้นั่งชิลล์","B"],["โทนไม้มินิมอล แสงธรรมชาติ มีหนังสือวางเรียงเป็นระเบียบ","C"],["สีพาสเทลน่ารักทั้งร้าน ขนมหน้าตาเก๋ น่าถ่ายรูปทุกมุม","A"]]},
+{q:"เพื่อนชวนไปปาร์ตี้ที่คุณไม่รู้จักใครเลยนอกจากเพื่อน คุณจะ...",o:[["ยืนสังเกตบรรยากาศก่อน แล้วค่อยเลือกคุยลึกๆ กับคนที่น่าสนใจสักคน","C"],["เดินทักทายไปทั่ว ไม่นานก็ได้เพื่อนใหม่เพียบ","A"],["เดินเข้างานด้วยสายตามั่นใจ ยิ้มมุมปาก แล้วให้คนอื่นเป็นฝ่ายเข้ามาทัก","B"]]},
+{q:"ไปเดินห้าง เห็นไอเทมไหน คุณหยิบไปลองทันที",o:[["เซ็ตสีสดใส ลายน่ารักๆ ใส่แล้วดูอารมณ์ดี","A"],["เดรสผ้าซาตินเข้ารูป ใส่แล้วเดินเหมือนมีแสงตามตัว","B"],["เสื้อเชิ้ตผ้าดีกับกางเกงตัดเย็บเนี้ยบโทนเอิร์ธ ใส่ได้ทุกโอกาส","C"]]},
+{q:"คำชมแบบไหนที่ฟังแล้วใจฟู",o:[["“อยู่ใกล้เธอแล้วอารมณ์ดีจังเลย”","A"],["“เธอดูเป็นคนที่ไว้ใจได้ แล้วก็น่าค้นหามากเลย”","C"],["“เมื่อกี้เดินผ่านมา ต้องหันกลับไปมองเลยนะ”","B"]]},
+{q:"ถ้าเลือกแสงของวันได้ คุณอยากอยู่ในช่วงเวลาไหนมากที่สุด",o:[["ยามค่ำคืน แสงไฟเมืองระยิบ กับเครื่องดื่มสักแก้ว","B"],["เช้าวันใหม่ แดดจ้า ท้องฟ้าใส พลังเต็มร้อย","A"],["ยามเย็น แสงทองอ่อนๆ ก่อนตะวันตกดิน อบอุ่นและเงียบสงบ","C"]]}
+];
+
+const T={
+A:{ac:"#E39A6B",name:"Sunshine Sparkle",th:"สาวแสงแดดพกความฟรุ้งฟริ้ง",
+desc:"คุณคือพลังบวกเดินได้ ใครอยู่ใกล้ก็พลอยอารมณ์ดีไปด้วย ยิ้มง่าย คุยเก่ง เข้ากับคนได้ทุกวงการ เสน่ห์ของคุณคือความจริงใจและความสดใสที่ไม่ต้องปรุงแต่ง เป็นเพื่อนที่ทุกคนอยากชวนไปด้วย เพราะรู้ว่าไปกับคุณแล้วต้องสนุก",
+style:[["โทนสี","เหลืองเนย ชมพูพีช ส้มซอร์เบท ฟ้าใส และสีพาสเทลทั้งหลาย"],["เนื้อผ้า","คอตตอนนุ่มๆ ลินินเบาๆ ผ้าถักน่ารัก ผ้าชีฟองพลิ้วๆ"],["ไอเทมเด็ด","เดรสลายดอกไม้หรือลายจุด เสื้อครอปสีสด กระโปรงจีบ คลิปผมน่ารัก และรองเท้าผ้าใบสีขาวสะอาดตา"],["เคล็ดลับออร่า","ใส่สีสดสักชิ้นเป็นพระเอกของลุค แล้วที่เหลือให้ง่ายเข้าไว้ คุณก็เปล่งประกายแล้ว"]],
+scent:"Fruity & Floral Fresh",notes:[["Top","เบอร์กามอต · พีช · แพร์ · แมนดาริน"],["Heart","ฟรีเซีย · ดอกพีโอนี"],["Base","ไวต์มัสก์เบาๆ"]],
+img:"เหมือนเช้าวันหยุดที่เปิดหน้าต่างรับแดดอุ่นๆ กลิ่นผลไม้ฉ่ำๆ ลอยมาจากตะกร้าปิกนิก สดชื่น หวานพอดี ไม่เลี่ยน คนที่เดินผ่านจะรู้สึกว่า “กลิ่นนี้ทำให้ยิ้มได้”",
+life:["ปิกนิกกับเพื่อนในสวนสาธารณะ พร้อมขนมน่ารักๆ","ตะลุยตลาดนัด คาเฟ่ใหม่ หรืองานอีเวนต์สนุกๆ","เต้นหรือเล่นกีฬากลุ่ม เช่น โยคะกลางแจ้ง แบดมินตัน คลาสแดนซ์","ทำ DIY ของจุกจิก เช่น สมุดแพลนเนอร์ ตกแต่งโต๊ะ จัดมุมถ่ายรูป"]},
+B:{ac:"#8E2C45",name:"Midnight Muse",th:"เจ้าแม่เสน่ห์ที่ไม่ต้องพูดก็ดึงดูด",
+desc:"คุณมีออร่าที่ทำให้คนหันมามองโดยไม่ต้องพยายาม มั่นใจ รู้คุณค่าตัวเอง และรู้ว่าตัวเองต้องการอะไร ความลึกลับเล็กๆ กับสายตาที่มีเรื่องราวทำให้คุณน่าหลงใหล ไม่ใช่สายหวือหวา แต่ทุกการเคลื่อนไหวของคุณมีเสน่ห์ในตัว",
+style:[["โทนสี","ดำ แดงเข้ม ไวน์เบอร์กันดี ม่วงเข้ม และทองแชมเปญ"],["เนื้อผ้า","ซาติน ไหม กำมะหยี่ ลูกไม้ และหนังเงาๆ"],["ไอเทมเด็ด","สลิปเดรสหรือเดรสเข้ารูป เสื้อเว้าหลัง สูทโอเวอร์ไซซ์ ต่างหูชิ้นใหญ่ และลิปสีแดงหรือเบอร์รี"],["เคล็ดลับออร่า","เลือกโชว์จุดเด่นแค่จุดเดียว เช่น ไหล่ แผ่นหลัง หรือเรียวขา ที่เหลือปล่อยให้คนอื่นจินตนาการเอง"]],
+scent:"Warm Vanilla & Amber",notes:[["Top","กุหลาบเข้ม · มะลิซัมบัค · พริกไทยชมพู"],["Heart","วนิลาเข้มข้น · ทอนก้า · แอมเบอร์"],["Base","แซนดัลวูด · มัสก์อุ่นๆ"]],
+img:"เหมือนค่ำคืนที่ห้องบาร์ไฟสลัว กลิ่นหวานอุ่นที่ติดอยู่บนผิวและเสื้อผ้า ทิ้งร่องรอยไว้ในความทรงจำ คนที่เดินผ่านต้องหันมาถามว่า “ใช้น้ำหอมอะไรอยู่”",
+life:["แช่น้ำอุ่น จุดเทียน เปิดเพลง R&B หรือแจ๊ซเบาๆ เป็นพิธีดูแลตัวเอง","ไปบาร์ไวน์หรือคาเฟ่มุมลับ ไปคนเดียวหรือกับเพื่อนสนิทสักคน","ลองเรียนพิลาทิส เต้นเพลง Sensual หรือฝึกท่าเดินแบบมั่นใจ","ถ่ายภาพตัวเองในแบบที่ชอบ แล้วเก็บไว้เป็นกำลังใจว่า “ฉันสวยในแบบของฉัน”"]},
+C:{ac:"#7F8F7A",name:"Quiet Luxe",th:"นิ่งแต่แพง ดูแพงแบบไม่ต้องพยายาม",
+desc:"คุณนิ่ง สงบ และมีวุฒิภาวะเกินวัย เป็นผู้ฟังที่ดีและเป็นคนที่เพื่อนๆ ไว้ใจที่สุด ความอบอุ่นของคุณไม่ได้มาพร้อมเสียงดัง แต่มาพร้อมความใส่ใจเล็กๆ ที่ทำให้คนรู้สึกปลอดภัย ใครอยู่ด้วยนานๆ จะค่อยๆ ค้นพบว่าคุณน่าค้นหาและมีรสนิยมเฉพาะตัว",
+style:[["โทนสี","ครีม เบจ น้ำตาลมอคค่า เขียวเซจ เทาอ่อน และขาวงาช้าง"],["เนื้อผ้า","ลินินคุณภาพดี ผ้าไหมเนื้อด้าน ขนแกะ แคชเมียร์ และคอตตอนเนื้อแน่น"],["ไอเทมเด็ด","เสื้อเชิ้ตตัวใหญ่สีเรียบ กางเกงขากว้างตัดเย็บดี เบลเซอร์โทนนู้ด กระเป๋าหนังทรงเรียบ"],["เคล็ดลับออร่า","ให้เนื้อผ้าและการตัดเย็บเป็นตัวเด่นแทนโลโก้หรือลวดลาย แล้วคุณจะดูแพงโดยไม่ต้องพูด"]],
+scent:"Soft Woody & Clean Musk",notes:[["Top","ใบชา · ลูกแพร์ · ใบเขียวบางเบา"],["Heart","ไอริส · ลิลลี่ · ไวโอเล็ตลีฟ"],["Base","แซนดัลวูด · ซีดาร์ · ไวต์มัสก์นุ่มๆ"]],
+img:"เหมือนเสื้อเชิ้ตลินินที่เพิ่งตากแดดแล้วพับเก็บ กลิ่นไม้บางเบากับผ้านุ่มๆ ของห้องพักในโรงแรมบูติกเงียบสงบ ไม่ฉูดฉาด แต่คนที่ได้ใกล้ชิดจะจำได้",
+life:["ตื่นเช้าไปคาเฟ่เงียบๆ อ่านหนังสือหรือเขียนบันทึกกับกาแฟสักแก้ว","ปลูกต้นไม้เล็กๆ จัดห้องให้เป็นมุมสงบของตัวเอง","ไปแกลเลอรี มิวเซียม ร้านหนังสืออิสระ หรือตลาดนัดงานคราฟต์","ฝึกสมาธิ โยคะเบาๆ หรือเดินสวนตอนเย็น เพื่อเติมพลังแบบเงียบๆ"]}
+};
+
+const $=id=>document.getElementById(id);
+let ans=[],cur=0,locked=false,shareText="";
+
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0)}
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)}
+
+function render(){
+  const d=Q[cur];
+  $("count").textContent="ข้อ "+(cur+1)+" จาก "+Q.length;
+  $("bar").innerHTML=Q.map((_,i)=>'<i class="'+(i<=cur?"d":"")+'"></i>').join("");
+  $("q").textContent=d.q;
+  $("back").hidden=cur===0;
+  $("opts").innerHTML=d.o.map((o,i)=>'<button class="opt'+(ans[cur]===i?" sel":"")+'" data-i="'+i+'"><b>'+"ABC"[i]+'</b><span>'+o[0]+'</span></button>').join("");
+}
+
+function pick(i){
+  if(locked)return;locked=true;ans[cur]=i;
+  document.querySelectorAll(".opt")[i].classList.add("sel");
+  setTimeout(()=>{locked=false;if(cur<Q.length-1){cur++;render()}else{finish()}},280);
+}
+
+function rank(){
+  const s={A:0,B:0,C:0},last={A:-1,B:-1,C:-1};
+  ans.forEach((a,i)=>{const t=Q[i].o[a][1];s[t]++;last[t]=i});
+  return Object.keys(s).sort((x,y)=>s[y]-s[x]||last[y]-last[x]).map(k=>({k,n:s[k]}));
+}
+
+function finish(){
+  const r=rank(),w=T[r[0].k],sec=r[1].n>0?T[r[1].k]:null;curKey=r[0].k;
+  const url=location.href.split("#")[0];
+  shareText="ฉันได้ Aura “"+w.name+"” ("+w.th+") 💫 มาลองเช็กว่าคุณเป็นสาวสไตล์ไหน "+url;
+  const sty=w.style.map(s=>"<li><strong>"+s[0]+":</strong> "+s[1]+"</li>").join("");
+  const nt=w.notes.map(n=>"<span>"+n[1]+"</span>").join("");
+  $("result").style.setProperty("--ac",w.ac);
+  $("result").innerHTML=
+   '<div class="res-head"><small>Aura ประจำตัวของคุณคือ</small><h2>'+w.name+'</h2><p>'+w.th+'</p></div>'
+  +(sec?'<div class="second">Aura รอง: มีกลิ่นอาย <strong>'+sec.name+'</strong> ผสมอยู่นิดๆ</div>':'')
+  +'<div class="sec"><h3>คำนิยามตัวตน</h3><p>'+w.desc+'</p></div>'
+  +'<div class="sec"><h3>สไตล์การแต่งตัวที่ใช่</h3><ul>'+sty+'</ul></div>'
+  +'<div class="sec"><h3>กลิ่นน้ำหอมที่เกิดมาเพื่อคุณ: '+w.scent+'</h3><div class="chips"><em>Note แนะนำ</em>'+w.notes.map(n=>"<span>"+n[0]+": "+n[1]+"</span>").join("")+'</div><p>'+w.img+'</p></div>'
+  +'<div class="sec"><h3>Lifestyle ที่ทำแล้วมีความสุข</h3><ul>'+w.life.map(l=>"<li>"+l+"</li>").join("")+'</ul></div>'
+  +shopHTML(r[0].k)+'<div class="share"><button class="btn" id="story">บันทึกการ์ดลง Story</button><button class="btn" id="share">แชร์ผลลัพธ์</button><button class="btn ghost" id="copy">คัดลอกข้อความ</button><button class="btn ghost" id="again">เล่นอีกครั้ง</button><div id="prev"></div></div>';
+  show("result");
+}
+
+async function copy(){
+  try{await navigator.clipboard.writeText(shareText);toast("คัดลอกข้อความแล้ว");return}catch(e){}
+  try{const t=document.createElement("textarea");t.value=shareText;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();toast(ok?"คัดลอกข้อความแล้ว":"คัดลอกไม่สำเร็จ ลองกดค้างที่ข้อความแล้วคัดลอกเอง")}catch(e){toast("คัดลอกไม่สำเร็จ")}
+}
+
+async function share(){
+  if(navigator.share){
+    try{await navigator.share({title:"เช็ก Aura ประจำตัว",text:shareText});return}catch(e){if(e&&e.name==="AbortError")return}
+  }
+  copy();
+}
+
+/* ลิงก์สินค้า: ใส่ URL (ขึ้นต้นด้วย https://) ของแต่ละ Type ถ้าเว้นว่างไว้ ปุ่มจะไม่แสดง */
+const SHOP={
+A:{title:"Good Day คู่หูของสาว Sunshine Sparkle",text:"Softening Shower กลิ่น Good Day (Apple) เริ่มวันให้สดใสเหมือนแสงแดดยามเช้า",label:"สั่งซื้อ Good Day",url:"https://www.facebook.com/anyatheherb"},
+B:{title:"Date Night คู่หูของสาว Midnight Muse",text:"Softening Shower กลิ่น Date Night (Ylang) กลิ่นหวานมีเสน่ห์ ให้ค่ำคืนพิเศษยิ่งขึ้น",label:"สั่งซื้อ Date Night",url:"https://www.facebook.com/anyatheherb"},
+C:{title:"Deep Sleep คู่หูของสาว Quiet Luxe",text:"Softening Shower กลิ่น Deep Sleep (White Tea) กลิ่นนุ่มสงบ ผ่อนคลายแบบดูแพงไม่ต้องพยายาม",label:"สั่งซื้อ Deep Sleep",url:"https://www.facebook.com/anyatheherb"}};
+function shopHTML(k){const s=SHOP[k];if(!/^https:\/\//.test(s.url))return"";return'<div class="sec"><div class="shop"><h3>'+s.title+'</h3><p>'+s.text+'</p><a class="btn" href="'+s.url+'" target="_blank" rel="noopener noreferrer">'+s.label+'</a></div></div>'}
+
+/* การ์ด Story 1080x1920 */
+let curKey="A",DL=null;
+if(typeof claude!=="undefined"&&claude.use){claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}
+const STORY={A:{bg:"#FBEBDD",fg:"#2B2428",mu:"#7C6A62"},B:{bg:"#2A1219",fg:"#F6E9EC",mu:"#C9A3AD"},C:{bg:"#E7EBE2",fg:"#2B2428",mu:"#667060"}};
+function lines(c,t,w){const seg=(typeof Intl!=="undefined"&&Intl.Segmenter)?[...new Intl.Segmenter("th",{granularity:"word"}).segment(t)].map(s=>s.segment):t.split("");const o=[];let l="";for(const s of seg){if(c.measureText(l+s).width>w&&l){o.push(l.trim());l=s}else l+=s}if(l.trim())o.push(l.trim());return o}
+async function story(){
+  const w=T[curKey],S=STORY[curKey],W=1080,H=1920,pad=96,mw=W-pad*2;
+  const serif='"Noto Serif Thai","Noto Serif",Georgia,serif',sans='"Noto Sans Thai",system-ui,sans-serif';
+  try{await Promise.all([document.fonts.load('700 100px "Noto Serif Thai"'),document.fonts.load('500 48px "Noto Serif Thai"'),document.fonts.load('400 40px "Noto Sans Thai"')])}catch(e){}
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  c.fillStyle=S.bg;c.fillRect(0,0,W,H);
+  c.fillStyle=w.ac;c.fillRect(pad,260,120,8);
+  c.font='400 40px '+sans;c.fillStyle=S.mu;c.fillText("Aura ประจำตัวของฉันคือ",pad,340);
+  let y=500;c.font='700 140px '+serif;c.fillStyle=S.fg;
+  w.name.split(" ").forEach(p=>{c.fillText(p,pad,y);y+=150});
+  c.font='500 48px '+serif;c.fillStyle=S.fg;y+=10;
+  lines(c,w.th,mw).slice(0,3).forEach(l=>{c.fillText(l,pad,y);y+=74});
+  y+=30;c.fillStyle=S.mu;c.globalAlpha=.35;c.fillRect(pad,y,mw,2);c.globalAlpha=1;y+=70;
+  const blk=(lab,txt)=>{c.font='400 34px '+sans;c.fillStyle=w.ac;c.fillText(lab,pad,y);y+=62;c.font='400 40px '+sans;c.fillStyle=S.fg;lines(c,txt,mw).slice(0,4).forEach(l=>{c.fillText(l,pad,y);y+=62});y+=54};
+  blk("ลุคที่ใช่",w.style[0][1]);
+  blk("กลิ่นที่ใช่",w.scent+" ("+w.notes[0][1]+")");
+  blk("ฮีลใจด้วย",w.life[0]);
+  c.fillStyle=w.ac;c.fillRect(pad,1700,60,6);
+  c.font='400 34px '+sans;c.fillStyle=S.mu;c.fillText("ลองเช็ก Aura ของคุณ แล้วมาเทียบกัน",pad,1760);
+  c.textAlign="center";c.font='500 38px '+serif;c.fillText("Anya The Herb",W/2,1840);c.textAlign="left";
+  $("prev").innerHTML='<img alt="การ์ดผลลัพธ์ '+w.name+'" src="'+cv.toDataURL("image/png")+'"><p>กดค้างที่รูปเพื่อบันทึก หากปุ่มดาวน์โหลดใช้ไม่ได้</p>';
+  cv.toBlob(async b=>{
+    if(!b)return;
+    if(!DL){toast("กดค้างที่รูปด้านล่างเพื่อบันทึก");return}
+    try{const r=await DL.save({filename:"aura-"+w.name.toLowerCase().replace(/ /g,"-")+".png",data:b});if(r&&r.status==="saved")toast("บันทึกการ์ดแล้ว")}
+    catch(e){if(!e||e.code!=="declined")toast("บันทึกไม่สำเร็จ กดค้างที่รูปเพื่อบันทึกแทน")}
+  },"image/png");
+}
+
+$("start").onclick=()=>{ans=[];cur=0;render();show("quiz")};
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(b)pick(+b.dataset.i)};
+$("back").onclick=()=>{if(cur>0&&!locked){cur--;render()}};
+$("result").onclick=e=>{
+  const id=e.target.id;
+  if(id==="share")share();else if(id==="copy")copy();else if(id==="story")story();
+  else if(id==="again"){ans=[];cur=0;show("intro")}
+};
+</script>
+</body>
+</html>
